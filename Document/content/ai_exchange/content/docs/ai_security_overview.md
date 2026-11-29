@@ -413,32 +413,50 @@ The upcoming sections provide overviews of AI security threats and controls.
 >カテゴリ: ディスカッション  
 >パーマリンク: https://owaspai.org/go/threatsoverview
 
-### Scope of Threats
-In the AI Exchange we focus on AI-specific threats, meaning threats to AI assets (see [#SEC PROGRAM](/go/secprogram)), such as training data. Threats to other assets are already covered in many other resources - for example the protection of a user database. AI systems are IT systems so they suffer from various security threats. Therefore, when securing AI systems, the AI Exchange needs to be seen as an extension of your existing security program: 
-AI security = threats to AI-specific assets (AI Exchange) + threats to other assets (other resources)
-
 ### 脅威マップ
-私たちは三つのタイプの脅威を区別します:
-1. 開発時 (データの取得および準備時、モデルの学習/取得時) の脅威 - 例: データポイズニング
-2. 入力の脅威: 攻撃者によるモデル使用時 (推論時、入力の提供と出力の取得時) - 例: プロンプトインジェクションや回避
-3. 実行時 (運用時、推論時ではない) のシステムへのその他の脅威 - 例: モデル入力の窃取
-
-AI では、3 つのタイプの攻撃者の目的 (開示、欺瞞、妨害) に沿って、6 つのタイプの影響を概説します:
-1. 開示: トレーニングデータやテストデータの機密性を損なう
-2. 開示: モデル知的財産 (_モデルパラメータ_ やそれにつながるプロセスとデータ) の機密性を損なう
-3. 開示: 入力データや拡張データの機密性を損なう
-4. 欺瞞: モデル動作の完全性を損なう (モデルが望ましくない動作をするように操作され、結果としてユーザーを欺く)
-5. 妨害: モデルの可用性を損なう (モデルが機能しないか、望ましくない動作をする - ユーザーを欺くためではなく、通常の運用を妨害するため)
-6. 開示/妨害: AI 固有ではない資産の機密性、完全性、可用性
-
-このような影響をもたらす脅威はさまざまな攻撃対象領域を使用します。たとえば、トレーニングデータの機密性は開発中にデータベースにハッキングすることで侵害される可能性がありますが、特定の個人のデータを入力して、モデル出力の詳細を見るだけで、その個人がトレーニングデータにあるかどうかを知ることができる _メンバーシップ推論攻撃_ によって漏洩する可能性もあります。
-
-このマップでは脅威を矢印で示しています。各脅威には特定の影響があり、Impact legend を参照する文字で示されています。[コントロールの概要のセクション](ai_security_overview.md#controls-overview) には、この図にコントロールのグループを追加したものがあります。このマップの資産の一覧については、[セキュリティプログラムのサブセクション](1_general_controls.md#sec-program) を参照してください。
-[![](https://raw.githubusercontent.com/OWASP/www-project-ai-security-and-privacy-guide/main/content/ai_exchange/static/images/threats.png?v=2)](https://raw.githubusercontent.com/OWASP/www-project-ai-security-and-privacy-guide/main/content/ai_exchange/static/images/threats.png?v=2)
+The threat map below shows AI security threats as arrows. Each threat has a specific impact, indicated by letters referring to the Impact legend. The [controls overview section](/go/controlsoverview) contains this diagram with groups of controls added. For a list of the assets in this map, see [the security program subsection](/go/secprogram). This diagram was created by the AI Exchange and succesfully contributed to ISO/IEC 27090 and prEN 19229-8 for the EU AI Act.
+[![](/images/threats.png?v=2)](/images/threats.png?v=2)
 
 Note that some threats represent attacks consisting of several steps, and therefore present multiple threats in one, for example:
 —	An adversary performs a data poisoning attack by hacking into the training database and placing poisoned samples, and then after the data has been used for training, presents specific inputs to make use of the corrupted behaviour.
 —	An adversary breaks into a development environment to steal a model so it can be used to experiment on to craft manipulated inputs to achieve a certain goal, and then present that input to the deployed system.
+
+
+### Ways to organize threats
+The AI Exchange complements existing conventional security guidance. AI systems are IT systems and therefore require conventional security measures. However, AI introduces new assets, new security consequences, new supply chains, and new attack mechanisms. The AI Exchange focuses on these AI-specific aspects.
+
+This sub section presents multiple ways to organize threats to discuss different aspects and perspectives.  
+
+**Organizing threats according to the three essential categories
+
+The [Essentials section](/go/essentials) organizes threats around conventional security, supply chain and input:  
+
+1) Conventional security threats
+- To conventional assets, such as unauthorized access to a user database. These are not covered by the AI Exchange.
+- To AI-specific assets, such as unauthorized access to a training database resulting in data poisoning. The AI Exchange covers the AI-specific consequences, while leaving attack and defence mechanisms to conventional security guidance.
+2) Supply chain threats
+- From conventional supply chains, such as vulnerabilities in open-source software components. The AI Exchange only covers AI-specific aspects of these threats.
+- From AI-specific supply chains, such as manipulated third-party models or malicious MCP servers. These are covered by the AI Exchange.
+3) Model input threats
+- Threats arising from inputs to AI models, such as prompt injection and adversarial inputs. These are covered by the AI Exchange.
+
+In essence, the AI Exchange covers what AI changes about security, not everything required to secure an AI system.  
+
+**Organizing threats according to impact and goals**  
+AI では、3 つのタイプの攻撃者の目的 (開示、欺瞞、妨害) に沿って、6 つのタイプの影響を概説します:
+1. 開示: トレーニングデータやテストデータの機密性を損なう
+2. 開示: 入力データや拡張データの機密性を損なう
+3. 開示: モデル知的財産 (_モデルパラメータ_ やそれにつながるプロセスとデータ) の機密性を損なう
+4. 欺瞞: モデル動作の完全性を損なう (モデルが望ましくない動作をするように操作され、結果としてユーザーを欺く)
+5. 妨害: モデルの可用性を損なう (モデルが機能しないか、望ましくない動作をする - ユーザーを欺くためではなく、通常の運用を妨害するため)
+6. 開示/妨害: AI 固有ではない資産の機密性、完全性、可用性
+
+**Organizing theats according to attack surface**  
+AI 脅威はさまざまな攻撃対象領域を使用します。たとえば、トレーニングデータの機密性は開発中にデータベースにハッキングすることで侵害される可能性がありますが、特定の個人のデータを入力して、モデル出力の詳細を見るだけで、その個人がトレーニングデータにあるかどうかを知ることができる _メンバーシップ推論攻撃_ によって漏洩する可能性もあります。  
+The content of the AI Exchange is organizing threats in three sections, along attack surfaces:
+1. [Input threats](/go/inputthreats)
+2. [Conventional threats during development-time and supply chain threats](/go/developmenttime)
+3. [Conventional threats to the system during runtime](/go/runtimeconventionalsec)
 
 
 ### Agentic AI overview
