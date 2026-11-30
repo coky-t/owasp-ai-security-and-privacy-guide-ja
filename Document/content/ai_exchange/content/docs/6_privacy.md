@@ -163,7 +163,7 @@ GDPR は AI の適用を明示的に制限するものではありませんが�
 安全性、健康、基本的権利が AI 法の根幹にあるため、リスクは人への有害性の観点から分析されます。
 
 この法律では AI システムの四つのリスクレベルを特定しています。
-  * **許容できないリスク (Unacceptable risk)**: は禁止されます。含まれるもの: 人の操作、ソーシャルスコアリング、リアルタイムのリモート生体認証 (公共スペースでのカメラによる顔認証など) 。
+  * **許容できないリスク (Unacceptable risk)**: は 2025 年 2 月 2 日以降禁止されます。含まれるもの: 人の操作、ソーシャルスコアリング、リアルタイムのリモート生体認証 (公共スペースでのカメラによる顔認証など) 。
   * **高リスク (High risk)**: すでに安全法の下にある製品、および八つの分野 (重要インフラストラクチャと法執行機関を含む) 。これらのシステムはセキュリティリスク評価や、調和された (適応された) AI セキュリティ標準またはサイバーレジリエンス法 (該当する場合) の必須要件への適合など、多くの規則に準拠する必要があります。
   * **限定的なリスク (Limited risk)**: は操作の可能性は限定的です。ユーザーが情報に基づいた意思決定をできるように、ユーザーに対する最小限の透明性要件を遵守する必要があります。アプリケーションとやり取りした後、ユーザーはそのアプリケーションを使い続けるかどうかを決定できます。
   * **最小限のリスク/リスクなし**: 残りのシステム。
@@ -174,10 +174,23 @@ GDPR は AI の適用を明示的に制限するものではありませんが�
 
 汎用 AI モデル (生成 AI の基盤となるモデルなど) のプロバイダは、EU 著作権法を遵守するためのポリシーを必要とし、トレーニングに使用したコンテンツの十分に詳細な要約を公表する必要があります。なお、これらの規則に違反したプロバイダには、欧州委員会が、全世界での年間売上高の 3% または 1500 万ユーロのいずれか高い方を上限とする罰金を科す可能性があります。
 
+**When the AI Act applies:**
+
+The AI Act entered into force on 1 August 2024 and applies in stages. The dates below include the changes made by the [Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) (Regulation (EU) 2026/1744), which entered into force on 27 July 2026 and postponed the high-risk rules:
+  * **2 February 2025**: general provisions, including AI literacy (Article 4), and the prohibited practices (Article 5).
+  * **2 August 2025**: obligations for providers of general-purpose AI models, plus the governance and penalty chapters.
+  * **2 August 2026**: most other provisions, including the transparency obligations of Article 50, such as telling people they are dealing with a chatbot.
+  * **2 December 2026**: two prohibitions added by the Omnibus (AI-generated sexual imagery of an identifiable person without consent, and AI-generated child sexual abuse material). By the same date, generative AI systems already on the market before 2 August 2026 must mark their output as AI-generated (Article 50(2)).
+  * **2 December 2027**: the main high-risk requirements for the Annex III areas, such as employment, education and critical infrastructure.
+  * **2 August 2028**: the main high-risk requirements for AI in products covered by the EU product-safety laws listed in Annex I.
+
+Dates can change again through later amendments, so check the [current version of the AI Act on EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) before relying on them.
+
 リンク:
 * [AI 法](https://www.europarl.europa.eu/topics/en/article/20230601STO93804/eu-ai-act-first-regulation-on-artificial-intelligence)
 * [禁止されている AI に関するガイドライン](https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act)
 * [EU の AI 法のページ](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
+* [AI に関するデジタルオムニバス (EU 規則 2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
 
 ## AI プライバシーの参考情報
 
