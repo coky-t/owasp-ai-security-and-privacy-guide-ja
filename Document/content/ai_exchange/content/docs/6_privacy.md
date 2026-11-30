@@ -174,17 +174,17 @@ GDPR は AI の適用を明示的に制限するものではありませんが�
 
 汎用 AI モデル (生成 AI の基盤となるモデルなど) のプロバイダは、EU 著作権法を遵守するためのポリシーを必要とし、トレーニングに使用したコンテンツの十分に詳細な要約を公表する必要があります。なお、これらの規則に違反したプロバイダには、欧州委員会が、全世界での年間売上高の 3% または 1500 万ユーロのいずれか高い方を上限とする罰金を科す可能性があります。
 
-**When the AI Act applies:**
+**AI 法の適用時期について:**
 
-The AI Act entered into force on 1 August 2024 and applies in stages. The dates below include the changes made by the [Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) (Regulation (EU) 2026/1744), which entered into force on 27 July 2026 and postponed the high-risk rules:
-  * **2 February 2025**: general provisions, including AI literacy (Article 4), and the prohibited practices (Article 5).
-  * **2 August 2025**: obligations for providers of general-purpose AI models, plus the governance and penalty chapters.
-  * **2 August 2026**: most other provisions, including the transparency obligations of Article 50, such as telling people they are dealing with a chatbot.
-  * **2 December 2026**: two prohibitions added by the Omnibus (AI-generated sexual imagery of an identifiable person without consent, and AI-generated child sexual abuse material). By the same date, generative AI systems already on the market before 2 August 2026 must mark their output as AI-generated (Article 50(2)).
-  * **2 December 2027**: the main high-risk requirements for the Annex III areas, such as employment, education and critical infrastructure.
-  * **2 August 2028**: the main high-risk requirements for AI in products covered by the EU product-safety laws listed in Annex I.
+AI 法は 2024 年 8 月 1 日に発効し、段階的に適用します。以下の日付は [AI に関するデジタルオムニバス](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) (EU 規則 2026/1744) による変更を含みます。これは2026年7月27日に発効し、高リスクの規則を延期します。
+  * **2025 年 2 月 2 日**: AI リテラシー (第 4 条) を含む一般規定、および禁止される行為 (第 5 条)。
+  * **2025 年 8 月 2 日**: 汎用 AI モデルの提供者に対する義務、ならびにガバナンスおよび罰則に関する章。
+  * **2026 年 8 月 2 日**: チャットボットとやり取りしていることを利用者に知らせることなど、第 50 条の透明性義務を含む、その他の大部分の規定。
+  * **2026 年 12 月 2 日**: オムニバスによって追加された二つの禁止事項 (同意なしで特定の個人に対して AI 生成された性的画像、および AI 生成された児童性的虐待コンテンツ)。同日までに、2026 年 8 月 2 日以前から市場にすでにある生成 AI システムはその出力が AI 生成されたものであることを明示しなければなりません (第 50 条第 2 項)。
+  * **2027 年 12 月 2 日**: 雇用、教育、重要なインフラストラクチャなど、附属書 III の領域における主要な高リスク要件。
+  * **2028 年 8 月 2 日**: 附属書 I に記載された EU 製品安全法でカバーされる製品の AI に対する主要な高リスク要件。
 
-Dates can change again through later amendments, so check the [current version of the AI Act on EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) before relying on them.
+日付は今後の改正によって再度変更となる可能性があります。そのため、これらを当てにせずに、[EUR-Lex で最新の AI 法](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) を確認してください。
 
 リンク:
 * [AI 法](https://www.europarl.europa.eu/topics/en/article/20230601STO93804/eu-ai-act-first-regulation-on-artificial-intelligence)
