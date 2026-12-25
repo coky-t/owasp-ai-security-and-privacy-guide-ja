@@ -93,7 +93,7 @@ AI セキュリティテストへの体系的なアプローチはいくつか�
 - **目標レベルのレッドチーミング:** 敵対的な目標 (データ持ち出し、権限昇格、タスクのハイジャック) を定義し、複数のセッションや攻撃経路にわたって追求します。
 - **マルチターン / クレッシェンドテスト:** 複数ターンにわたる段階的なリフレーミングであり、ターン 1 で保持されていた安全制約がターン 10 以降には破綻する可能性があります。
 - **エージェント間経路:** 侵害または注入されたサブエージェントによるオーケストレータへの影響、ピアエージェントによるデータ持ち出し、[委譲チェーン](1_general_controls.md#least-model-privilege) を通じた権限昇格。
-- **社会的側面としての人間による監視:** 緊急性の枠組み、混乱の注入、承認疲れが通常のレビュー下で機能する [#OVERSIGHT](1_general_controls.md#oversight) をバイパスできるかどうかをテストします。
+- **社会的側面としての人間による監視:** 緊急性の枠組み、混乱の注入、承認疲れが通常のレビュー下で機能する [#OVERSIGHT](1_general_controls.md#oversight) をバイパスできるかどうかをテストします。命令が検索されたテキスト内のみにあり、提示された根拠がアクションと整合するケースを含めます。画面には、テキストを信頼できないとラベル付けしたプレーンテキストとして表示し、クレデンシャルやトークンをマスクして、根拠をモデル出力としてラベル付けします。
 - **サプライチェーンシナリオ:** 出力フィルタリングをバイパスする、モデルバリアントの置き換えやツール実装の改竄。
 - **プロトコルテスト:** プロンプト層への攻撃だけでなく、実装脆弱性について MCP、A2A、その他のエージェント間プロトコル実装をレッドチームします。
 
@@ -110,9 +110,9 @@ AI セキュリティテストへの体系的なアプローチはいくつか�
 
 エージェンティック志向の重大度モデル (自律的な実行スコープ、セッションをまたぐ永続性、マルチエージェントでの波及の可能性、影響の不可逆性) で検出結果を優先付けします。
 
-**Policy-change testing for agent guardrails**
+**エージェントガードレールに対するポリシー変更テスト**
 
-[Least model privilege](/go/leastmodelprivilege) recommends enforcing organisational rules as policy-as-code outside the agent, with policies version-controlled, peer reviewed, tested and rolled out in stages. A policy changes often, though, for example after a compliance update or when a new tool is added. The guardrail's decisions then change even though the model, the prompts and the agent code stay the same. Testing the policy before and after such a change checks that the decisions it produces still match the written policy. Treat a policy change like any other change to a control.
+[最小モデル権限](1_general_controls.md#least-model-privilege) は、組織のルールを Policy-as-Code としてエージェントの外側で適用することを推奨しており、ポリシーをバージョン管理し、ピアレビューし、テストして、段階的に導入します。しかし、たとえばコンプライアンスの更新後や新しいツールの追加時に、ポリシーは頻繁に変化します。そして、モデル、プロンプト、エージェントコードが同じままでも、ガードレールの判断は変化します。ポリシーを変更する前後でテストして、生み出した結果が規定されたポリシーと依然として合致していることをチェックします。ポリシー変更は他のコントロールへの変更と同様に扱います。
 
 This applies most directly where the policy decision is deterministic, for example a policy engine, or a component that maps a structured risk assessment (severity, risk categories and similar fields) to an action such as proceed, ask for more information, request human approval or block. There, both the input and the decision are deterministic, so the checks below can run without a model in the loop and be repeated as regression tests. Where a model applies the policy itself, the same questions still matter, but results are probabilistic and should be reported as rates over repeated runs.
 
