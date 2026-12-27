@@ -218,6 +218,8 @@ The AI Exchange is a single coherent resource on the security and privacy of AI 
   See [How to organize AI security](https://owaspai.org/go/organize).
 - **Start AI security as individual**:  
   See 'Learn AI security' below to familiarize yourself with the threats and controls or look in the [references section](/go/references) for a large table with training material.
+- **No background in security or AI**:  
+  See the [AI security primer for a general audience](/go/generalaudienceprimer) below.
 - **Understand how AI systems are engineered before securing them**:
   See the [AI engineering primer for security professionals](/go/aiengineeringprimer) below. It explains common delivery models, engineering activities, artifacts, and the security decisions attached to them.
 - **Threat model your system, to learn how to secure it**:  
@@ -263,6 +265,35 @@ The main structure is made of the following pages:
 - 脅威とコントロールのさまざまな概要: マトリックス、周期表、ナビゲータ
 - 関連する脅威とコントロールを選択するためのリスク分析
 - さまざまな他のトピック: ヒューリスティックシステム、責任ある AI、生成 AI、NCSC/CISA ガイドライン、著作権
+
+---
+
+### AI security primer for a general audience
+>Category: discussion  
+>Permalink: https://owaspai.org/go/generalaudienceprimer
+
+This primer is for readers without a background in IT, security, or AI. It explains in plain language why AI security exists and what can go wrong. Security is only one part of using AI well. For fairness, transparency, and other concerns beyond security, see [Responsible AI](/go/responsibleai).
+
+**Why AI needs its own security conversation**  
+Conventional software follows exact instructions written by people, so its behavior is predictable. AI systems instead learn patterns from large amounts of data and produce answers based on those patterns. That makes them useful, but it also means they can be wrong on their own, and they can be made wrong or made to misbehave by someone else. Protecting AI is therefore partly the familiar work of protecting computer systems, plus new work that comes from how AI is built and used.
+
+**What can go wrong**  
+Three main things change with AI:
+
+- **The AI can be attacked by talking to it.** Conventional software follows rules written by people, so its behavior can be read, inspected, and tested before it is used. An AI system has no such rules to read. Its behavior comes from patterns it learned from data, and even the same question can get different answers each time. Testing can show how it tends to behave, but not everything it might do. An attacker can exploit this by crafting input that misleads the AI, either typed directly or hidden in a document, email, or web page the AI is asked to read. Examples include convincing a chatbot to ignore its rules, tricking it into taking a harmful action, or coaxing it into revealing information.
+- **What you get from others may be compromised.** Attackers have always tried to abuse the trust organizations place in their suppliers. What changes with AI is what is supplied, which now includes models, training data, hosting, and abilities. Abilities are add-on tools and services that let an AI look things up or take actions for you (technically known as MCP services, skills, or plugins). Tampering is also harder to spot. Even after passing the usual safety and performance tests, a manipulated model, or a model trained on manipulated data, can still carry a hidden trigger planted by the attacker, for example a specific word or phrase that makes it do what the attacker intended. A tampered ability can do harm directly, because it acts with whatever access it was given.
+- **AI creates new valuable things that need protection.** The data used to teach the AI, the model itself, the instructions it runs on, and everything users type into it are all assets. Each can leak or be manipulated, just like any other sensitive information in the organization.
+
+**The everyday risk is what you type in**  
+When you use an AI service that runs in the cloud, everything you type is sent to the provider and must be readable there for the AI to process it. Your text leaves your organization in readable form. Providers usually limit what they store and for how long, but pasting client records, employee data, or confidential plans into an external AI tool means that data now exists outside your organization. When in doubt, ask what your organization's policy is, and prefer the tools your organization has approved (using unapproved ones is sometimes called shadow AI). For a deeper look, see [ready-made models](/go/readymademodel) and [input data leak](/go/inputdataleak).
+
+**Who is responsible for what**  
+The supplier secures the model and its infrastructure, but using an AI service from a supplier does not transfer responsibility to them. Your organization remains responsible for the data it puts in the AI, the rules it sets, what the AI is allowed to do, and how its output is used. If something goes wrong with your data or your customers, your organization is still accountable.
+
+**Where to go next**  
+- To learn the basics of AI threats and their countermeasures, continue with the [AI security essentials](/go/essentials).
+- If your organization is starting with AI, see [How to organize AI security](/go/organize).
+- For everything about AI beyond security, such as fairness and transparency, see [Responsible AI](/go/responsibleai).
 
 ---
 
@@ -1175,7 +1206,7 @@ LLM による主な新しい脅威は何ですか？
 |4| 生成 AI モデルは不正確で幻覚を起こす可能性があります。これは AI 全般のリスク要因であり、さらに大規模言語モデル (生成 AI) は非常に機密性が高く知識を持っているという印象を与えることで事態を悪化させる可能性があります。要するに、これはモデルが間違っていたり、モデルが操作されていたりするという可能性を過小評価するリスクに関するものです。つまり、それぞれすべてのセキュリティコントロールに関連しています。最も強く結びつくのは [望ましくないモデル動作の影響を制限するためのコントロール](1_general_controls.md#13-controls-to-limit-the-effects-of-unwanted-behaviour)、特に [最小モデル権限](/1_general_controls.md#LEASTMODELPRIVILEGE) です。 | ([OWASP for LLM 03: Excessive Agency](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)) および ([OWASP for LLM 07: Misinformation](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)) |
 |5| [入力データ漏洩](4_runtime_application_security_threats.md#45-input-data-leak): 生成 AI モデルはほとんどがクラウドに存在し、多くの場合は外部パーティによって管理されているため、プロンプトの漏洩のリスクが高まります。この問題は生成 AI に限定されるものではありませんが、生成 AI には特に 2 つのリスクがあります。1) モデルの使用にはプロンプトを介したユーザーとのやり取り、ユーザーデータの追加、対応するプライバシーやセンシティビティの問題が含まれます。2) 生成 AI モデルの入力 (プロンプト) には機密データ (企業秘密など) を持つ豊富なコンテキスト情報を含む可能性があります。後者の問題はたとえば、コンサルタント会社でこれまでに書かれたすべてのレポートのデータなど、*コンテキスト内学習 (In-Context Learning)* や *検索拡張生成 (Retrieval Augmented Generation, RAG)* で発生します。まず第一に、この情報はプロンプトとともにクラウドに移動し、第二に、システムは情報に対する本来のアクセス権を考慮しない可能性があります。 | LLM Top 10 でのカバーなし |
 |6| 事前トレーニング済みモデルは操作されている可能性があります。事前トレーニングの概念は生成 AI に限ったことではありませんが、このアプローチは生成 AI ではごく一般的であり、 [サプライチェーンのモデルポイズニング](3_development_time_threats.md#313-supply-chain-model-poisoning) のリスクを高めます。 | ([OWASP for LLM 04: Supply Chain](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)) |
-|7| [モデル反転とメンバーシップ推論](2_threats_through_use.md#232-model-inversion-and-membership-inference) は生成 AI にとって低リスクまたはゼロリスクです。 | LLM Top 10 の特定のエントリとしてはカバーなし、最も近いものは [OWASP for LLM 02: Sensitive Information Disclosure](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) (推論に基づく露出)、上記を参照 |
+|7| [モデル反転とメンバーシップ推論](2_threats_through_use.md#232-model-inversion-and-membership-inference) は大規模言語モデルの事前トレーニングデータに関して低リスクであり、メンバーシップ推論攻撃はほとんどの状況でランダムな推測をかろうじて上回る程度です ([Duan ほか 2024](https://arxiv.org/abs/2402.07841))。モデルをファインチューンするために使用されたデータについてはリスクが高まります ([Fu ほか 2024](https://arxiv.org/abs/2311.06062))。画像生成モデルにおいてもリスクが高まり、個別のトレーニング画像が抽出されてしまいます ([Carlini ほか 2023](https://arxiv.org/abs/2301.13188))。 | LLM Top 10 の特定のエントリとしてはカバーなし、最も近いものは [OWASP for LLM 02: Sensitive Information Disclosure](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) (推論に基づく露出)、上記を参照 |
 |8| 生成 AI の出力にはクロスサイトスクリプティングなどの [インジェクション攻撃](4_runtime_application_security_threats.md#44-insecure-output-handling) を実行する要素を含むかもしれません。 | ([OWASP for LLM 10: Improper Output Handling](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)) |
 |9| [リソース枯渇](2_threats_through_use.md#24-failure-or-malfunction-of-ai-specific-elements-through-use) はどの IT システムでも問題になる可能性がありますが、生成 AI モデルは一般的に実行コストが高いため、過負荷になると不要なコストが発生する可能性があります。 | ([OWASP for LLM 06: Unbounded Consumption](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)) |
 
