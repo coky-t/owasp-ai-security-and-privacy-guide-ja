@@ -44,6 +44,7 @@ weight: 9
 
 ### G
 [GDPR](6_privacy.md)  
+[一般読者向け入門 (General audience primer)](ai_security_overview.md#ai-security-primer-for-a-general-audience)  
 [生成 AI (Generative AI)](ai_security_overview.md#how-about-generative-ai-eg-llm)  
 [ガバナンス (Governance)](1_general_controls.md#11-general-governance-controls)  
 
